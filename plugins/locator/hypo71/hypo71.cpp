@@ -26,7 +26,7 @@
 
 #include <seiscomp/core/system.h>
 #include <seiscomp/logging/log.h>
-#include <seiscomp/logging/filerotator.h>
+#include <seiscomp/logging/output/filerotator.h>
 #include <seiscomp/core/strings.h>
 #include <seiscomp/system/environment.h>
 #include <seiscomp/datamodel/utils.h>
@@ -38,7 +38,6 @@
 #include <ctime>
 #include <fstream>
 #include <sstream>
-#include <iomanip>
 #include <iostream>
 #include <set>
 #include <math.h>
@@ -103,7 +102,7 @@ class LogOutput : public Logging::FileRotatorOutput {
 
 	private:
 		void publish_(const string &msg) {
-			log("log", Logging::LL_INFO, msg.c_str(), time(0));
+			log("log", Logging::LL_INFO, msg.c_str(), time(nullptr), 0);
 		}
 };
 
